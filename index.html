@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Scheduling System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏫 Smart Scheduling System</h1>
+            <div class="current-time">
+                <span id="current-time"></span>
+            </div>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="search-tabs">
+                    <button class="tab-btn active" data-tab="classroom">🔎 Find Teacher</button>
+                    <button class="tab-btn" data-tab="teacher">👨‍🏫 Find Classroom</button>
+                </div>
+
+                <div class="search-content">
+                    <!-- Classroom Search -->
+                    <div id="classroom-search" class="search-panel active">
+                        <h2>Search by Classroom</h2>
+                        <form id="classroom-form">
+                            <input type="text" id="classroom-input" placeholder="Enter classroom number (e.g., 3B, A101)" required>
+                            <button type="submit">Search</button>
+                        </form>
+                    </div>
+
+                    <!-- Teacher Search -->
+                    <div id="teacher-search" class="search-panel">
+                        <h2>Search by Teacher</h2>
+                        <form id="teacher-form">
+                            <input type="text" id="teacher-input" placeholder="Enter teacher name" required>
+                            <button type="submit">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="results-section">
+                <div id="search-results"></div>
+            </div>
+
+            <!-- Current Schedule Display -->
+            <div class="schedule-section">
+                <h3>📅 Today's Schedule</h3>
+                <div class="day-selector">
+                    <select id="day-select">
+                        <option value="monday">Monday</option>
+                        <option value="tuesday">Tuesday</option>
+                        <option value="wednesday">Wednesday</option>
+                        <option value="thursday">Thursday</option>
+                        <option value="friday">Friday</option>
+                    </select>
+                </div>
+                <div id="daily-schedule" class="daily-schedule"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Smart Scheduling System | <a href="admin/dashboard.html">Admin Panel</a></p>
+        </footer>
+    </div>
+
+    <script src="js/time-handler.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>
